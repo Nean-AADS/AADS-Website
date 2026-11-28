@@ -91,3 +91,6 @@ const fst=$('#form-status');
 if(fst&&!fst.dataset.alWatch){fst.dataset.alWatch='1';
   new MutationObserver(()=>{if(fst.textContent.trim())requestAnimationFrame(()=>fst.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))}).observe(fst,{childList:true,characterData:true,subtree:true})}
 })();
+
+/* 28 Nov: site search (icon in the menu, pop-up with quick links, suggestions and results) */
+(()=>{if(document.querySelector('script[src$="site-search.js"]'))return;const s=document.createElement('script');s.src='./site-search.js';s.defer=true;document.head.appendChild(s)})();

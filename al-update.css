@@ -310,3 +310,12 @@ a.knowledge-card:not(#v):hover,.knowledge-grid>a:not(#v):hover{border-color:#B9C
   .site-header #navigation a.nav-order:not(#v),.site-header #navigation a.nav-contact:not(#v){padding:9px 15px!important;font-size:14.5px!important;gap:8px}
 }
 .deliverable-note:not(#v){padding:12px 16px!important;border-radius:14px!important}
+
+/* 28 Nov: services box, no empty space under the list. Smaller picture so the right side is shorter,
+   and the tabs share the full height of the box. Desktop only; phones keep the stacked layout. */
+@media (min-width:761px){
+#services .sc.sc-services.sc-vert .sc-orb:not(#v){height:clamp(150px,12vw,180px)!important}
+.sc.sc-vert .sc-switch-wrap:not(#v){display:flex!important;flex-direction:column!important}
+.sc.sc-vert .sc-switch:not(#v){flex:1 1 auto!important;display:flex!important;flex-direction:column!important}
+.sc.sc-vert .sc-switch .sc-tab:not(#v){flex:1 1 0!important;min-height:52px!important;height:auto!important}
+}
