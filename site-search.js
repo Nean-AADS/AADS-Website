@@ -31,10 +31,13 @@ const css=`
 .ss-clear[hidden]{display:none}
 .ss-close:hover{background:#E6EBF5}
 .ss-clear:focus-visible,.ss-close:focus-visible{outline:2px solid var(--v-royal,#1334A6);outline-offset:2px}
-.ss-body{overflow:auto;padding-top:18px;overscroll-behavior:contain}
+.ss-body{overflow-x:hidden;overflow-y:auto;margin:0 -12px;padding:18px 12px 4px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#C9D1E4 transparent}
+.ss-body::-webkit-scrollbar{width:8px;height:0}
+.ss-body::-webkit-scrollbar-thumb{background:#C9D1E4;border-radius:8px}
+.ss-body::-webkit-scrollbar-track{background:transparent}
 .ss-h{font:700 11px/1 'Plus Jakarta Sans',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7A84A3;margin:4px 0 10px}
-.ss-list{list-style:none;margin:0 0 20px;padding:0}
-.ss-item{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0 -12px;border-radius:12px;color:var(--v-navy,#1E295A);text-decoration:none!important;font:600 15px/1.35 'Plus Jakarta Sans',Arial,sans-serif;cursor:pointer;transition:background .15s}
+.ss-list{list-style:none;margin:0 0 20px;padding:0;overflow:hidden}
+.ss-item{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0;border-radius:12px;color:var(--v-navy,#1E295A);text-decoration:none!important;font:600 15px/1.35 'Plus Jakarta Sans',Arial,sans-serif;cursor:pointer;transition:background .15s}
 .ss-item>svg{flex:none;color:#8A93B0;transition:transform .2s,color .2s}
 .ss-item:hover,.ss-item.is-act{background:#F1F4FA}
 .ss-item:hover>svg,.ss-item.is-act>svg{color:var(--v-royal,#1334A6)}
