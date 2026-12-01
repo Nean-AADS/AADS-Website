@@ -1,8 +1,8 @@
 /* Homepage hero, v20 (Nean & Khelef, 21 Nov 2026).
    An animated, interactive carousel that turns to the left. No scroll-locking, nothing spins.
-   Slide 1  "See What Others Miss." over a calm field of sample records
-   Slide 2  a navy card: the h2 and paragraph beside a large desktop monitor. The monitor screen is a
-            small AADS workspace: pick a service on the left to see its sample document.
+   Slide 1  the kicker, the headline and paragraph over a field of sample records (1 Dec: UCC and title reports)
+   Slide 2  a large tilted tablet; its screen is a small AADS workspace: pick a service on the left to see
+            its sample document.
    After the carousel, the "since 2002" line, the two buttons and the service pills sit in their own
    section (they are no longer a slide).
    Every word is the page's own; this only moves existing elements.
@@ -11,22 +11,23 @@
 const d=document,top=d.querySelector('.home-light .blue-top'),hero=top&&top.querySelector('section.hero');
 if(!top||!hero||top.classList.contains('hm'))return;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const copy=hero.querySelector('.hero-copy'),h1=copy&&copy.querySelector('h1'),h2=copy&&copy.querySelector('h2'),
+const copy=hero.querySelector('.hero-copy'),h1=copy&&copy.querySelector('h1'),
   para=copy&&copy.querySelector('p:not(.hero-support)'),sup=copy&&copy.querySelector('.hero-support'),acts=copy&&copy.querySelector('.hero-actions'),
   chips=hero.querySelector('.service-shortcuts'),kicker=top.querySelector('.brand-strip'),img=hero.querySelector('.hero-main-art');
-if(!h1||!h2||!para||!sup||!acts||!chips)return;
+if(!h1||!para||!sup||!acts||!chips)return;
 const el=(t,c,h)=>{const e=d.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const ic=p=>`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="${p}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ALL=['ucc-search','ucc-filing','good-standing','municipal','title','apostille','ofac','court','registered-agent'];
 
 /* headline in two lines (same words) */
-const t1=h1.textContent.trim(),m=t1.match(/^(\S+\s+\S+)\s+(.+)$/);
+const t1=h1.textContent.trim(),m=t1.match(/^(.+?\.)\s+(.+)$/)||t1.match(/^(\S+\s+\S+)\s+(.+)$/);
 if(m){h1.textContent='';h1.append(el('span','hm-l1',m[1]),d.createTextNode(' '),el('span','hm-l2',m[2]))}
 
 /* slide 1: a calm field of records (they drift slowly, no rotation loops) */
-const FIELD=[[5,16,.2,-10],[17,62,.55,7],[3,74,.9,-6],[29,9,.35,5],[71,12,.3,-8],[87,22,.85,7],[80,64,.5,-5],[93,80,.2,9],[62,78,.7,-4],[45,88,.15,8],[13,90,.4,-9],[53,5,.1,3]];
+/* 1 Dec (Nean): more UCC and title reports, and more prominent */
+const FIELD=[[4,14,.75,-9,'ucc-search'],[15,58,.6,7,'title'],[2,70,.95,-6,'ucc-filing'],[27,6,.45,5,'title'],[72,8,.55,-8,'ucc-search'],[86,18,.95,7,'title'],[82,60,.7,-5,'ucc-search'],[93,78,.45,9,'municipal'],[64,80,.8,-4,'ucc-filing'],[44,86,.4,8,'court'],[12,90,.55,-9,'good-standing'],[52,3,.35,3,'ofac']];
 const field=el('div','hm-field');field.setAttribute('aria-hidden','true');
-FIELD.forEach(([x,y,z,r],i)=>{const s=el('span','hm-fd'+(z>.8?' hm-near':''),`<img src="./assets/docs3d/${ALL[i%ALL.length]}.svg" alt="" loading="${i<6?'eager':'lazy'}">`);
+FIELD.forEach(([x,y,z,r,k],i)=>{const s=el('span','hm-fd'+(z>.8?' hm-near':''),`<img src="./assets/docs3d/${k||ALL[i%ALL.length]}.svg" alt="" loading="${i<6?'eager':'lazy'}">`);
   s.style.cssText=`--x:${x}%;--y:${y}%;--z:${z};--r:${r}deg;--i:${i}`;field.append(s)});
 
 /* slide 2: the desktop monitor */
@@ -34,9 +35,10 @@ const links=[...chips.querySelectorAll('a')];
 const DOCMAP=[['ucc-lien-research','ucc-search'],['ucc-filing','ucc-filing'],['corporate','good-standing'],['#municipal','municipal'],['title-municipal','title'],['apostille','apostille'],['ofac','ofac']];
 const items=links.map(a=>{const h=a.getAttribute('href')||'';const k=(DOCMAP.find(([s])=>h.includes(s))||[0,'court'])[1];return {name:a.textContent.trim(),k,href:h}})
   .filter((v,i,arr)=>arr.findIndex(w=>w.k===v.k)===i);
-const mon=el('div','mn',
+/* 1 Dec (Nean): a tablet instead of the monitor, filling the slide and tilted in perspective */
+const mon=el('div','mn tb',
  `<div class="mn-head">
-    <div class="mn-bezel">
+    <div class="mn-bezel"><span class="tb-cam" aria-hidden="true"></span>
       <div class="mn-screen">
         <div class="mn-ui">
           <div class="mn-bar"><span class="mn-dots"><i></i><i></i><i></i></span><span class="mn-url"><i class="mn-lock"></i><b></b></span><img src="./assets/aads-logo.svg" alt="" width="844" height="420"></div>
@@ -49,11 +51,10 @@ const mon=el('div','mn',
         <span class="mn-glare" aria-hidden="true"></span>
       </div>
     </div>
-    <div class="mn-chin"><img src="./assets/aads-logo.svg" alt="" width="844" height="420"><span class="mn-led"></span></div>
   </div>
-  <div class="mn-neck"></div><div class="mn-foot"></div><div class="mn-shadow"></div>`);
+  <div class="mn-shadow"></div>`);
 const nav=mon.querySelector('.mn-nav'),sheets=mon.querySelector('.mn-sheets'),pager=mon.querySelector('.mn-pager'),ui=mon.querySelector('.mn-ui'),urlB=mon.querySelector('.mn-url b');
-nav.setAttribute('role','group');nav.setAttribute('aria-label',img&&img.alt?img.alt:'Sample documents');
+nav.setAttribute('role','group');nav.setAttribute('aria-label','Sample documents');
 let doc=-1,docUser=false;
 const btns=items.map((it,i)=>{const b=el('button','mn-item',`<i aria-hidden="true"></i><span>${it.name}</span>`);b.type='button';b.setAttribute('aria-pressed','false');
   b.addEventListener('click',()=>{docUser=true;showDoc(i)});nav.append(b);
@@ -72,11 +73,11 @@ top.classList.add('hm');d.documentElement.classList.add('hm-home');
 const root=el('section','hk hm-car');root.setAttribute('aria-roledescription','carousel');root.setAttribute('aria-label',t1);
 const track=el('div','hk-track');track.setAttribute('aria-live','off');
 const s1=el('div','hk-slide hm-s1'),s2=el('div','hk-slide hm-s2');
-const in1=el('div','hm-in');in1.append(h1);s1.append(field,in1);
+const in1=el('div','hm-in');kicker&&in1.append(kicker);in1.append(h1,para);s1.append(field,in1);
 const card=el('div','hm-card'),left=el('div','hm-left'),dev=el('div','hm-device');
-left.append(h2,para);dev.append(mon);card.append(left,dev);s2.append(card);
+dev.append(mon);card.append(dev);s2.append(card);card.classList.add('hm-tab');
 const slides=[s1,s2],N=slides.length;
-const names=[t1,h2.textContent.trim()];
+const names=[t1,'AADS sample workspace'];
 slides.forEach((s,i)=>{s.id='hk-slide-'+(i+1);s.setAttribute('role','group');s.setAttribute('aria-roledescription','slide');s.setAttribute('aria-label',`${i+1} / ${N}`);track.append(s)});
 const STAY=[6000,14000];
 const ctrl=el('div','hk-ctrl');
@@ -93,7 +94,7 @@ root.append(track,ctrl);
 
 /* the "since 2002" call to action: its own section right after the carousel */
 const cta=el('section','hm-cta');cta.setAttribute('aria-label',sup.textContent.trim());
-const ctaIn=el('div','hm-cta-in');kicker&&ctaIn.append(kicker);ctaIn.append(sup,acts,chips);cta.append(ctaIn);
+const ctaIn=el('div','hm-cta-in');ctaIn.append(sup,acts,chips);cta.append(ctaIn);
 links.forEach(a=>a.insertAdjacentHTML('beforeend','<i class="hm-arrow" aria-hidden="true"></i>'));
 hero.before(root);root.after(cta);hero.classList.add('hm-rest');
 
@@ -136,7 +137,7 @@ setInterval(()=>{if(cur!==1||docUser||reduce||!root.classList.contains('hk-run')
 /* the monitor turns a touch toward the pointer (small, slow) */
 const head=mon.querySelector('.mn-head');
 if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){let raf=0,mx=0,my=0,cx=0,cy=0;
-  const loop=()=>{cx+=(mx-cx)*.06;cy+=(my-cy)*.06;mon.style.transform=`perspective(1800px) rotateX(${(-cy*3).toFixed(2)}deg) rotateY(${(cx*5).toFixed(2)}deg)`;
+  const loop=()=>{cx+=(mx-cx)*.06;cy+=(my-cy)*.06;mon.style.setProperty('--px',(cx*5).toFixed(2)+'deg');mon.style.setProperty('--py',(-cy*3).toFixed(2)+'deg');
     raf=Math.abs(mx-cx)>.002||Math.abs(my-cy)>.002?requestAnimationFrame(loop):0};
   card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;if(!raf)raf=requestAnimationFrame(loop)});
   card.addEventListener('pointerleave',()=>{mx=my=0;if(!raf)raf=requestAnimationFrame(loop)})}

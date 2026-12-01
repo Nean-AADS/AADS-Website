@@ -55,7 +55,12 @@ h2s.filter(h=>/^Prepare Your/i.test(h.textContent.trim())).forEach(h=>{const ul=
   ul.classList.add('sv-check');ul.setAttribute('role','group');if(!h.id)h.id='sv-prep-'+Math.random().toString(36).slice(2,7);ul.setAttribute('aria-labelledby',h.id);const host=ul.parentElement;host.classList.add('sv-check-card');
   const meter=hide(el('div','sv-meter','<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="v" cx="22" cy="22" r="18"/></svg><span>0/'+ul.children.length+'</span>'));const row=el('div','sv-check-head');h.before(row);row.append(h,meter);
   const upd=()=>{const all=[...ul.children],k=all.filter(li=>li.getAttribute('aria-checked')==='true').length;meter.querySelector('span').textContent=k+'/'+all.length;meter.querySelector('.v').style.strokeDashoffset=(113.1*(1-k/all.length)).toFixed(1);meter.classList.toggle('full',k===all.length)};
-  [...ul.children].forEach(li=>{li.setAttribute('role','checkbox');li.setAttribute('aria-checked','false');li.tabIndex=0;li.prepend(hide(el('span','sv-box','<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>')));
+  const EX=(window.AADS_PREP_EXAMPLES||{})[page]||[];
+  [...ul.children].forEach((li,n)=>{li.setAttribute('role','checkbox');li.setAttribute('aria-checked','false');li.tabIndex=0;
+    /* 1 Dec: ticking an item shows a short example under it (same item wording, example added below) */
+    if(EX[n]){const t=el('span','sv-txt');while(li.firstChild)t.append(li.firstChild);const ex=el('span','sv-ex');ex.id='sv-ex-'+page+'-'+n;
+      const exIn=el('span','sv-ex-in');exIn.append(el('b','sv-ex-k','Example'),d.createTextNode(EX[n]));ex.append(exIn);t.append(ex);li.append(t);li.setAttribute('aria-describedby',ex.id);li.classList.add('sv-has-ex')}
+    li.prepend(hide(el('span','sv-box','<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>')));
     const tog=()=>{li.setAttribute('aria-checked',String(li.getAttribute('aria-checked')!=='true'));upd()};
     li.addEventListener('click',e=>{if(e.target.closest('a'))return;tog()});li.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tog()}})});
   upd();
@@ -77,4 +82,7 @@ main.querySelectorAll('.route-card').forEach(c=>{const a=c.querySelector('a[href
 /* reveal on scroll */
 if(!still){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('sv-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
   main.querySelectorAll('.sv-dossier,.sv-flow,.sv-check-card,.sv-list-card,.sv-callout,.sv-paths,.table-scroll,.accordion,.knowledge-grid').forEach(e=>{e.classList.add('sv-rv');io.observe(e)})}
+
+/* 1 Dec (Nean): two boxes side by side line up: headings level, and the lists start at the same height */
+main.querySelectorAll('.content-columns').forEach(c=>{const ss=[...c.children];if(ss.length>1&&ss.every(x=>x.tagName==='SECTION'&&x.children.length===2))c.classList.add('sv-cols-sub')});
 })();

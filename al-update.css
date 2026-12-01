@@ -319,3 +319,68 @@ a.knowledge-card:not(#v):hover,.knowledge-grid>a:not(#v):hover{border-color:#B9C
 .sc.sc-vert .sc-switch:not(#v){flex:1 1 auto!important;display:flex!important;flex-direction:column!important}
 .sc.sc-vert .sc-switch .sc-tab:not(#v){flex:1 1 0!important;min-height:52px!important;height:auto!important}
 }
+
+/* 1 Dec (Nean): services, research stories, Trusted Since 2002 and the Intelligence Center are as wide as the
+   packages section (1200px) and a step larger inside; packages hold one wide package card */
+.hm-home #services>.container:not(#v),.hm-home #experience-examples>.container:not(#v),.hm-home #whyChooseUs>.container:not(#v),.hm-home #whyChooseUs>.al-xp:not(#v){width:min(1200px,calc(100% - 40px))!important;max-width:none!important;padding-left:0!important;padding-right:0!important;margin-left:auto!important;margin-right:auto!important}
+.hm-home #services .sc.sc-services:not(#v),.hm-home #intelligence .sc:not(#v){width:100%!important;max-width:none!important}
+.hm-home details.homepage-secondary:not(#v){width:min(1200px,calc(100% - 40px))!important;max-width:none!important}
+.hm-home #intelligence:not(#v){width:100%!important;max-width:none!important;padding-left:0!important;padding-right:0!important}
+@media (min-width:1061px){
+  .hm-home #services .sc.sc-vert .sc-tab:not(#v),.hm-home #intelligence .sc.sc-vert .sc-tab:not(#v){min-height:64px!important;font-size:16.5px!important;padding:12px 16px!important}
+  .hm-home #services .sc.sc-services.sc-vert .sc-orb:not(#v){height:clamp(190px,15vw,230px)!important}
+  .hm-home #services .sc.sc-vert .sc-panel h3:not(#v),.hm-home #intelligence .sc.sc-vert .sc-panel h3:not(#v){font-size:clamp(32px,2.9vw,44px)!important}
+  .hm-home #services .sc.sc-vert .sc-panel p:not(#v),.hm-home #intelligence .sc.sc-vert .sc-panel p:not(#v){font-size:18px!important}
+  .hm-home #intelligence .sc.sc-services.sc-vert .sc-row:not(#v){min-height:480px}
+  /* research stories: bigger cards */
+  .hm-home #experience-examples .al-stories:not(#v){gap:24px!important}
+  .hm-home #experience-examples .al-stories>.experience-example:not(#v){padding:36px 34px!important;min-height:360px;border-radius:28px!important}
+  .hm-home #experience-examples .al-stories>.experience-example h3:not(#v){font-size:clamp(23px,1.9vw,28px)!important;line-height:1.2!important}
+  .hm-home #experience-examples .al-stories>.experience-example>p:not(#v){font-size:18px!important;line-height:1.6!important}
+  .hm-home #experience-examples .al-story-ico:not(#v){width:62px;height:62px;border-radius:18px}
+  .hm-home #experience-examples .al-story-ico svg{width:30px;height:30px}
+  /* Trusted Since 2002: bigger box */
+  .hm-home #whyChooseUs .al-xp:not(#v){padding:clamp(40px,4vw,64px)!important;gap:clamp(36px,4vw,64px)!important;border-radius:32px!important}
+  .hm-home #whyChooseUs .al-xp-lead .ctx-orb:not(#v){width:clamp(190px,18vw,250px)}
+  .hm-home #whyChooseUs .al-xp-lead h3:not(#v){font-size:clamp(40px,3.8vw,56px)!important}
+  .hm-home #whyChooseUs .al-xp-lead p:not(#v){font-size:19px!important}
+  .hm-home #whyChooseUs .al-aud>a:not(#v){min-height:116px!important;padding:18px 22px 18px 18px!important;grid-template-columns:68px minmax(0,1fr) auto!important;font-size:18px!important}
+  .hm-home #whyChooseUs .al-aud .al-aud-art{width:68px;height:68px;border-radius:16px}
+}
+/* packages: one package, laid out wide (title and button left, the six searches in two columns right) */
+.hm-home #packages .package-grid:not(#v){display:block!important;max-width:1200px!important;width:min(1200px,calc(100% - 40px))!important;margin-left:auto!important;margin-right:auto!important}
+@media (min-width:900px){
+  .hm-home #packages .package-card:not(#v){display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"k list" "h list" "p list" "b list";grid-template-rows:auto auto auto 1fr;column-gap:clamp(36px,4vw,64px);padding:clamp(40px,4vw,56px)!important}
+  .hm-home #packages .package-card>.package-kicker{grid-area:k}
+  .hm-home #packages .package-card>h3{grid-area:h}
+  .hm-home #packages .package-card>p{grid-area:p}
+  .hm-home #packages .package-card>.button{grid-area:b;align-self:end;justify-self:start}
+  .hm-home #packages .package-card>.service-list:not(#v){grid-area:list;align-self:center;display:grid!important;grid-template-columns:1fr;gap:12px!important;margin:0!important;padding:26px 28px!important;border-radius:20px;background:var(--v-paper);border:1px solid var(--v-line)}
+  .hm-home #packages .package-card>.service-list li:not(#v){font-size:17px!important}
+}
+.hm-home main>#services:not(#v),.hm-home main>#experience-examples:not(#v),.hm-home main>#whyChooseUs:not(#v),.hm-home main>#packages:not(#v){padding-left:0!important;padding-right:0!important}
+@media (min-width:900px){
+  .hm-home #packages .package-card>h3:not(#v){font-size:clamp(32px,3vw,42px)!important;line-height:1.08!important}
+  .hm-home #packages .package-card>p:not(#v){font-size:18px!important;line-height:1.6!important}
+}
+.hm-home main>#experience-examples:not(#v){max-width:none!important;margin-left:0!important;margin-right:0!important;width:auto!important}
+.hm-home details.homepage-secondary:not(#v){width:min(1248px,calc(100% - 16px))!important}
+.hm-home #whyChooseUs .al-aud:not(#v){width:100%!important;max-width:none!important}
+.hm-home #experience-examples .al-stories:not(#v){align-items:stretch!important}
+/* 1 Dec (Nean): service pages, a box heading starts at the top of its box, level with the box beside it */
+.sv-page .content-columns>section>h2:first-child:not(#v),.sv-page .sv-list-card>h2:first-child:not(#v){margin-top:0!important}
+.sv-page .content-columns>section>.sv-check-head:first-child:not(#v){margin-top:0!important}
+@media (min-width:761px){
+  .sv-page .content-columns.sv-cols-sub:not(#v){grid-template-rows:auto auto;align-items:start}
+  .sv-page .content-columns.sv-cols-sub>section:not(#v){grid-row:span 2;display:grid!important;grid-template-rows:subgrid;row-gap:0;align-content:start}
+  .sv-page .content-columns.sv-cols-sub>section>:first-child:not(#v){align-self:start;margin-bottom:22px!important}
+}
+/* 1 Dec (Nean): ticking a "Prepare Your Request" item opens an example under it */
+ul.sv-check>li.sv-has-ex .sv-txt{display:block;flex:1;min-width:0}
+ul.sv-check .sv-ex{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s var(--v-ease,ease),opacity .35s ease}
+ul.sv-check .sv-ex-in{overflow:hidden;min-height:0;display:block}
+ul.sv-check li[aria-checked=true] .sv-ex{grid-template-rows:1fr;opacity:1}
+ul.sv-check li[aria-checked=true] .sv-ex-in{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid #D3DBF0;border-left:3px solid var(--v-royal,#1334A6);font-size:14.5px;line-height:1.55;color:#3C4566;cursor:default}
+ul.sv-check .sv-ex-k{display:block;margin-bottom:2px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--v-royal,#1334A6)}
+@media (prefers-reduced-motion:reduce){ul.sv-check .sv-ex{transition:none}}
+.hm-home #packages>h2:not(#v),.hm-home #packages>.section-intro:not(#v),.hm-home #packages>.small-note:not(#v){padding-left:20px!important;padding-right:20px!important;box-sizing:border-box}

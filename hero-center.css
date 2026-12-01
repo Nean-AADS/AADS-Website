@@ -119,3 +119,69 @@
 @keyframes mnGlow{from{box-shadow:0 0 0 1px #AEB7CC,0 40px 80px -30px rgba(5,10,35,.45),0 0 0 0 rgba(40,70,200,0)}
   to{box-shadow:0 0 0 1px #AEB7CC,0 40px 80px -30px rgba(5,10,35,.45),0 0 90px 4px rgba(40,70,200,.18)}}
 @media (max-width:899px){.hm-card:not(#v){border:2px solid #0D1120!important;box-shadow:7px 7px 0 var(--v-royal)!important;border-radius:10px!important;margin-right:7px!important}}
+
+/* 1 Dec (Nean): slide 1 leads with the kicker, the new two-line headline and a short paragraph */
+.hm-in .brand-strip:not(#v){background:none!important;padding:0!important;margin:0 0 clamp(14px,2.4svh,26px)!important;border:0!important;width:auto!important;max-width:none!important;display:flex!important;justify-content:center}
+.hm-in .hero-kicker:not(#v){display:inline-flex!important;align-items:center;gap:12px;margin:0!important;padding:0!important;font-size:13px!important;font-weight:800!important;letter-spacing:.18em!important;text-transform:uppercase;color:var(--v-royal)!important;-webkit-text-fill-color:var(--v-royal)!important;line-height:1.4!important}
+.hm-in .hero-kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--v-red)!important;animation:none!important;flex:none}
+.hm-in .hero-kicker::after{content:"";width:28px;height:2px;background:var(--v-royal);border-radius:2px;flex:none}
+.hm-s1 h1:not(#v){font-size:clamp(40px,min(5.5vw,10svh),96px)!important;line-height:1!important;letter-spacing:-.045em!important}
+.hm-s1 .hm-l1,.hm-s1 .hm-l2{white-space:nowrap}
+.hm-in>p:not(#v){max-width:46ch!important;margin:clamp(16px,2.6svh,28px) auto 0!important;text-align:center!important;font-size:clamp(17px,min(1.45vw,2.6svh),23px)!important;line-height:1.5!important;color:#3D4670!important;-webkit-text-fill-color:#3D4670!important}
+.hm-in>p{opacity:0;translate:0 18px;transition:opacity 1.1s ease .7s,translate 1.3s var(--v-ease) .7s}
+.hm-s1.hk-play .hm-in>p{opacity:1;translate:0 0}
+.hm-in .brand-strip{opacity:0;transition:opacity 1s ease}
+.hm-s1.hk-play .hm-in .brand-strip{opacity:1}
+.hm-in::before{width:min(1180px,94vw)!important;height:150%!important}
+/* more prominent records in the background: larger, clearer, less blur */
+.hm-fd:not(#v){width:calc(96px + var(--z)*150px);opacity:calc(.55 + var(--z)*.45);filter:blur(calc((1 - var(--z))*1.6px));
+  box-shadow:0 calc(10px + var(--z)*30px) calc(20px + var(--z)*40px) -14px rgba(30,41,90,.38),0 0 0 1px rgba(30,41,90,.08)}
+.hm-fd.hm-near:not(#v){filter:none}
+@media (max-width:899px){
+  .hm-s1 h1:not(#v){font-size:clamp(30px,8.6vw,56px)!important}
+  .hm-s1 .hm-l1,.hm-s1 .hm-l2{white-space:normal}
+  .hm-in .hero-kicker:not(#v){font-size:10.5px!important;letter-spacing:.1em!important;gap:8px}
+  .hm-in .hero-kicker::after{display:none}
+  .hm-in>p:not(#v){font-size:16px!important;padding:0 6px}
+  .hm-fd:not(#v){width:calc(60px + var(--z)*80px);opacity:calc(.4 + var(--z)*.4)}
+}
+@media (prefers-reduced-motion:reduce){.hm-in>p,.hm-in .brand-strip{transition:none!important;opacity:1!important;translate:none!important}}
+
+/* 1 Dec (Nean): slide 2 is a tablet that fills the slide, tilted in perspective (no monitor stand) */
+.hm-card.hm-tab:not(#v){display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;overflow:hidden}
+.hm-card.hm-tab .hm-device:not(#v){flex:1 1 auto;align-self:stretch!important;width:100%;height:100%;min-height:0;margin:0!important;padding:0!important;border:0!important;container-type:size;display:flex!important;align-items:center!important;justify-content:center!important;perspective:2400px}
+.mn.tb:not(#v){--mw:min(86cqw,calc(100cqh*1.34),1500px)!important;margin:0 auto!important;transform-style:preserve-3d;will-change:auto}
+.mn.tb .mn-head{border-radius:calc(var(--mw)*.045);background:#0D1120;box-shadow:0 0 0 calc(var(--mw)*.003) #3A4462,0 0 0 calc(var(--mw)*.006) #0B0E1A,0 60px 120px -40px rgba(0,0,0,.7);
+  transform:rotateX(calc(14deg + var(--py,0deg))) rotateY(calc(-14deg + var(--px,0deg))) rotateZ(3deg);transform-origin:50% 55%;transition:transform .2s linear}
+.mn.tb .mn-bezel{position:relative;padding:calc(var(--mw)*.028);border-radius:calc(var(--mw)*.045);background:#0D1120}
+.mn.tb .mn-screen{aspect-ratio:1.43;border-radius:calc(var(--mw)*.014)}
+.mn.tb .tb-cam{position:absolute;left:50%;top:calc(var(--mw)*.011);width:calc(var(--mw)*.007);height:calc(var(--mw)*.007);margin-left:calc(var(--mw)*-.0035);border-radius:50%;background:#262E48;box-shadow:inset 0 0 0 1px #3A4566}
+.mn.tb .mn-ui{font-size:calc(var(--mw)*.0145)}
+.mn.tb .mn-sheets{width:min(62%,calc(var(--mw)*.3))}
+.mn.tb .mn-shadow{display:none}
+@media (min-width:900px){
+  .hm-s2:has(.hm-tab):not(#v){padding:clamp(10px,1.4svh,16px) clamp(14px,2vw,32px) 84px!important}
+}
+@media (max-width:899px){
+  .hm-card.hm-tab:not(#v){padding:26px 0!important;min-height:min(62svh,520px)}
+  .hm-card.hm-tab .hm-device:not(#v){container-type:normal;height:auto;align-self:center!important}
+  .mn.tb:not(#v){--mw:min(calc(100vw - 64px),600px)!important}
+  .mn.tb .mn-head{transform:rotateX(16deg) rotateY(-10deg) rotateZ(4deg)}
+}
+@media (prefers-reduced-motion:reduce){.mn.tb .mn-head{transition:none}}
+
+/* 1 Dec (2), Nean: the whole slide box is the iPad itself: no white card around it, the tablet fills the
+   box edge to edge with a gentle, neat tilt */
+@media (min-width:900px){
+  .hm-card.hm-tab:not(#v){background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+  .hm-card.hm-tab .hm-device:not(#v){perspective:2600px;padding:1.5% 2.5% 2.5%!important;box-sizing:border-box}
+  .mn.tb:not(#v){--mw:min(100cqw,1700px)!important;width:100%!important;height:100%!important;display:flex;flex-direction:column}
+  .mn.tb .mn-head{flex:1 1 auto;min-height:0;display:flex;border-radius:clamp(26px,2.6vw,44px);
+    transform:rotateX(calc(7deg + var(--py,0deg))) rotateY(calc(-5deg + var(--px,0deg)));transform-origin:50% 60%;
+    box-shadow:0 0 0 2px #3A4462,0 0 0 5px #0B0E1A,0 50px 90px -40px rgba(5,10,35,.55)}
+  .mn.tb .mn-bezel{flex:1 1 auto;display:flex;padding:clamp(16px,1.5vw,24px);border-radius:inherit}
+  .mn.tb .mn-screen{flex:1 1 auto;aspect-ratio:auto;border-radius:clamp(10px,.9vw,16px)}
+  .mn.tb .tb-cam{top:clamp(6px,.55vw,9px);width:7px;height:7px;margin-left:-3.5px}
+  .mn.tb .mn-ui{font-size:clamp(11px,.92vw,15px)}
+  .mn.tb .mn-sheets{width:auto;height:72%;max-width:62%}
+}
