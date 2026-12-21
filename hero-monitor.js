@@ -94,7 +94,9 @@ root.append(track,ctrl);
 
 /* the "since 2002" call to action: its own section right after the carousel */
 const cta=el('section','hm-cta');cta.setAttribute('aria-label',sup.textContent.trim());
-const ctaIn=el('div','hm-cta-in');ctaIn.append(sup,acts,chips);cta.append(ctaIn);
+const ctaIn=el('div','hm-cta-in');ctaIn.append(sup,acts);
+const findSvc=hero.querySelector('.review-service-shortcut'),aud=hero.querySelector('.review-audience-row');
+findSvc&&ctaIn.append(findSvc);ctaIn.append(chips);aud&&ctaIn.append(aud);cta.append(ctaIn);
 links.forEach(a=>a.insertAdjacentHTML('beforeend','<i class="hm-arrow" aria-hidden="true"></i>'));
 hero.before(root);root.after(cta);hero.classList.add('hm-rest');
 

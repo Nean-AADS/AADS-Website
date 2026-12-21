@@ -1,0 +1,158 @@
+/* v17 styles from Nean's 7 Dec handoff (review-only label rules removed) */
+.review-service-shortcut{margin-top:14px!important}
+.review-find-service{display:inline-block;font-weight:700;color:#1334a6!important;text-decoration:underline!important;text-underline-offset:4px}
+.review-audience-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;padding:20px 24px;background:#fff;border:1px solid #d4deee;border-radius:8px;max-width:1120px;margin:15px auto 24px;font:500 14px/1.5 "Plus Jakarta Sans",Arial,sans-serif}
+.review-audience-row strong{font-size:13px}
+.review-audience-row a{font-weight:650;text-decoration:none}
+.review-service-family h3{font-size:14px!important;line-height:1.5!important;margin-bottom:9px!important}
+.review-family-link{font-size:14px!important;font-weight:700!important}
+.review-service-child{font-size:13px!important;line-height:1.4!important;margin:7px 0!important}
+.services-panel{max-height:78vh;overflow:auto}
+.services-panel-groups{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.review-action-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:20px 0}
+.review-action-row .button{margin:0!important}
+.review-related-service{font-size:14px;padding:10px 0;border-bottom:1px solid #d8e0ed}
+.review-content-section{margin:26px 0;padding:25px 0;border-bottom:1px solid #d6dfec}
+.review-content-section h2{font-size:29px}
+.review-content-section h3{font-size:20px;margin:19px 0 9px}
+.review-content-section p{margin:12px 0}
+.review-content-section li{margin:8px 0}
+.review-law-content{margin:28px 0}
+.review-task-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:28px 0}
+.review-task-card{display:flex;flex-direction:column;gap:10px;border:1px solid #c5d3e8;border-radius:12px;padding:24px 20px;background:#fff;box-shadow:0 8px 20px #15357306}
+.review-task-card h3{font-size:20px;line-height:1.25;margin:0}
+.review-task-card p{font-size:14px;line-height:1.6;margin:0}
+.review-task-card>a{font-size:14px;font-weight:650}
+.review-task-order{margin-top:auto;padding-top:10px}
+.review-two-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.review-content-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.review-law-content .card{border:1px solid #d4deed;border-radius:12px;padding:24px;background:#fff}
+.review-law-content .card h3{font-size:20px}
+.review-law-content .card p{font-size:15px}
+.review-law-content .eyebrow{font-size:13px;letter-spacing:.08em;font-weight:700;color:#1334a6}
+.review-law-content .fine{font-size:13px;color:#53657a}
+.review-law-content .rolelinks{display:flex;flex-wrap:wrap;gap:14px}
+.review-law-content .checklist{list-style:none;padding:0}
+.review-law-content .checklist label{display:flex;gap:10px;align-items:start}
+.review-law-content .checklist input{margin-top:6px;accent-color:#1334a6}
+.review-law-content .buttons{display:flex;gap:12px;flex-wrap:wrap}
+.review-law-content .btn{padding:12px 18px;border-radius:24px;background:#1334a6;color:white;text-decoration:none;font-size:14px;font-weight:650}
+.review-law-content .btn.secondary{background:#fff;color:#1334a6;border:1px solid #bccbe3}
+.review-law-content .note{padding:15px 18px;background:#eef3fb;border-left:3px solid #1334a6;font-size:15px}
+.review-law-content details{border:1px solid #d5dfed;border-radius:8px;margin:13px 0;padding:15px}
+.review-law-content summary{font-weight:650;cursor:pointer}
+.review-practical-resources{border-top:1px solid #d6dfec;margin-top:32px;padding-top:30px}
+.review-practical-resources h2{font-size:32px}
+.review-practical-resources .resource-line{display:grid;grid-template-columns:230px 1fr;gap:24px;border-bottom:1px solid #d5dfea;padding:25px 0}
+.review-practical-resources .resource-line h3{font-size:21px;margin:0}
+.review-practical-resources .status{display:block;font-size:13px;color:#1334a6;font-weight:650;margin-top:9px}
+.review-practical-resources .resource-line a{margin-right:16px;display:inline-block}
+.review-practical-resources details{border:1px solid #d5deeb;border-radius:8px;margin:12px 0;padding:16px}
+.review-practical-resources summary{font-weight:650;cursor:pointer}
+.review-ucc-related{padding:22px;border:1px solid #bccde8;background:#eef3fc;border-radius:8px;margin:24px 0}
+.review-ucc-related h3{margin:0;font-size:22px}
+.review-ucc-related p{font-size:15px;line-height:1.65}
+.review-ucc-options{display:flex;flex-wrap:wrap;gap:10px;margin:17px 0}
+.review-ucc-options label{display:flex;gap:9px;align-items:center;padding:11px 18px;background:white;border:1px solid #9fb4d5;border-radius:6px;font-size:15px;cursor:pointer}
+.review-ucc-options input{width:18px;height:18px;accent-color:#1334a6}
+.review-receipt-example{border:1px solid #b6c8e3;border-radius:8px;background:#f6f9ff;margin-top:25px;padding:20px}
+.review-receipt-example summary{font-size:16px;font-weight:650;cursor:pointer}
+.review-receipt-example p{font-size:15px}
+.review-receipt-example .button{margin-top:15px}
+.review-faq-sources{padding-top:10px;font-size:12px!important;border-top:1px solid #e0e7f0}
+#full-review-local-notice{position:relative;z-index:10000;border:2px solid #a67e24;padding:15px 20px;background:#fff7dd;color:#624b1c;font:600 15px/1.6 Arial,sans-serif}
+@media(max-width:1000px){.review-task-grid{grid-template-columns:1fr 1fr}.review-content-grid{grid-template-columns:1fr 1fr}.services-panel-groups{grid-template-columns:1fr 1fr!important}}
+@media(max-width:650px){.review-task-grid,.review-two-grid,.review-content-grid{grid-template-columns:1fr}.review-practical-resources .resource-line{grid-template-columns:1fr;gap:12px}.review-audience-row{margin-inline:18px;padding:17px;gap:12px 17px}.review-content-section h2{font-size:25px}.services-panel-groups{grid-template-columns:1fr!important}.review-ucc-options{flex-direction:column}.review-ucc-options label{width:100%}}
+/* CR01: preserve the original boxed audience action. */
+.review-audience-row a.review-audience-primary{display:inline-flex;align-items:center;justify-content:center;background:#1334a6!important;color:#fff!important;border:1px solid #1334a6;border-radius:6px;padding:10px 16px;font-weight:700;font-size:15px;line-height:1.5;min-height:44px;text-decoration:none!important;box-shadow:none}
+.review-audience-row a.review-audience-primary:hover{background:#0f2c8f!important;border-color:#0f2c8f}
+/* H13: approved client outcomes within the existing Experience section. */
+.review-client-outcomes{margin:42px 0 0;padding:32px 0 6px}
+.review-outcomes-lead{max-width:900px;margin:0 auto 26px;text-align:center}
+.review-outcomes-lead h3{font-size:clamp(26px,3vw,36px)!important;line-height:1.2!important;font-weight:700!important;letter-spacing:-.025em;color:#172b4d;margin:0 0 18px!important}
+.review-outcomes-lead p{font-size:17px!important;line-height:1.75!important;color:#48506e;margin:0!important}
+.review-outcome-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.review-outcome-card{padding:26px 24px;background:#fff;border:1px solid #d4deee;border-radius:14px;min-width:0}
+.review-outcome-card h4{font-size:21px!important;line-height:1.3!important;font-weight:700!important;color:#1334a6;margin:0 0 13px!important}
+.review-outcome-card p{font-size:16px!important;line-height:1.7!important;color:#48506e;margin:0!important}
+@media(max-width:760px){.review-outcome-grid{grid-template-columns:1fr}.review-client-outcomes{margin-top:25px;padding-top:25px}.review-outcome-card{padding:23px 21px}.review-outcomes-lead{text-align:left}.review-outcomes-lead p{font-size:16px!important}}
+/* Keep the audience heading legible over the white audience row. */
+.review-audience-row > strong:not(#v){color:#172b4d!important;-webkit-text-fill-color:#172b4d!important;opacity:1!important;visibility:visible!important}
+/* Audience heading above the four matching buttons, within their existing box. */
+.review-audience-row > strong:not(#v){display:block;flex:0 0 100%;width:100%;text-align:left}
+/* Clear audience headings and compact service navigation; names and links stay intact. */
+.review-audience-row > strong:not(#v){font-size:18px!important;font-weight:700!important;line-height:1.4!important}
+#services-menu .services-panel{padding:24px!important}
+#services-menu .services-panel-groups{gap:22px 28px!important;align-items:start!important}
+#services-menu .review-service-family{min-width:0}
+#services-menu .review-service-family h3{margin:0 0 10px!important;font-size:15px!important;font-weight:700!important;line-height:1.4!important;letter-spacing:0!important;text-transform:none!important}
+#services-menu .services-panel .review-service-family .review-family-link{display:block!important;padding:0!important;margin:0!important;min-height:0!important;font-size:15px!important;line-height:1.4!important;letter-spacing:0!important;text-transform:none!important;white-space:normal!important}
+#services-menu .services-panel .review-service-family .review-service-child{display:block!important;padding:6px 0!important;margin:0!important;min-height:32px!important;font-size:14px!important;line-height:1.4!important;letter-spacing:0!important;white-space:normal!important}
+#services-menu .services-panel-groups > div:not(.review-service-family){grid-column:1/-1;display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 12px!important;border-top:1px solid #d4deee;padding-top:16px;margin-top:0!important}
+#services-menu .services-panel-groups > div:not(.review-service-family) > h3{flex:0 0 100%;margin:0 0 4px!important;font-size:17px!important;font-weight:700!important;line-height:1.4!important;letter-spacing:0!important;text-transform:none!important;color:#172b4d!important}
+#services-menu .services-panel-groups > div:not(.review-service-family) > a{display:inline-flex!important;align-items:center;padding:8px 12px!important;margin:0!important;min-height:38px!important;border:1px solid #d4deee;border-radius:6px;font-size:14px!important;line-height:1.4!important;white-space:normal!important}
+@media(max-width:900px){#services-menu .services-panel .review-service-family .review-service-child{min-height:44px!important;padding:10px 0!important}}
+@media(max-width:650px){#services-menu .services-panel{padding:20px!important}#services-menu .services-panel-groups > div:not(.review-service-family) > a{flex:1 1 100%;min-height:44px!important}}
+/* Nationwide: larger type in the same royal blue as the top trust line. */
+#packages #package-coverage{font-size:clamp(24px,2.6vw,32px)!important;color:var(--v-royal,#1334a6)!important;-webkit-text-fill-color:var(--v-royal,#1334a6)!important}
+/* Property menu destinations remain visible below the fixed header. */
+#property-report-options,#open-mortgage-searches,#legal-vesting-searches,#municipal-lien-searches,#zoning-permit-documents{scroll-margin-top:110px}
+/* Direct order paths for the five property-service links. */
+#services-menu .property-service-menu-item{display:flex;align-items:baseline;gap:10px;min-width:0}
+#services-menu .property-service-menu-item>.review-service-child{flex:1 1 auto;min-width:0}
+#services-menu .services-panel .property-service-order{display:block!important;flex:0 0 auto;padding:6px 0!important;margin:0!important;min-height:32px!important;font-size:14px!important;line-height:1.4!important;letter-spacing:0!important;white-space:nowrap!important;color:var(--v-royal,#1334a6)!important;text-decoration:underline!important;text-underline-offset:3px;font-weight:700!important}
+.property-inline-order{display:block;width:fit-content;margin-top:8px;font-weight:700;color:var(--v-royal,#1334a6)!important;text-decoration:underline!important;text-underline-offset:3px}
+.property-order-action{margin-top:14px}
+#services-menu .property-service-order:focus-visible,.property-inline-order:focus-visible{outline:2px solid #1334a6;outline-offset:4px;border-radius:2px}
+@media(max-width:900px){#services-menu .services-panel .property-service-order{min-height:44px!important;padding:10px 0!important}}
+/* Corporate details and direct orders use the established menu layout. */
+#services-menu .corporate-service-menu-item{display:flex;align-items:baseline;gap:10px;min-width:0}
+#services-menu .corporate-service-menu-item>.review-service-child{flex:1 1 auto;min-width:0}
+#services-menu .services-panel .corporate-service-order{display:block!important;flex:0 0 auto;padding:6px 0!important;margin:0!important;min-height:32px!important;font-size:14px!important;line-height:1.4!important;letter-spacing:0!important;white-space:nowrap!important;color:var(--v-royal,#1334a6)!important;text-decoration:underline!important;text-underline-offset:3px;font-weight:700!important}
+.corporate-inline-order{display:block;width:fit-content;margin-top:8px;font-weight:700;color:var(--v-royal,#1334a6)!important;text-decoration:underline!important;text-underline-offset:3px}
+#formation-filings,#qualification-filings,#good-standing-certificates,#document-retrievals,#delaware-ucc,#delaware-ucc-filings,#delaware-ucc-searches{scroll-margin-top:110px}
+#services-menu .corporate-service-order:focus-visible,.corporate-inline-order:focus-visible{outline:2px solid #1334a6;outline-offset:4px;border-radius:2px}
+#delaware-ucc .delaware-ucc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#delaware-ucc .delaware-ucc-card{padding:24px;border:1px solid #d4deee;border-radius:12px;background:#f6f8fd;min-width:0}
+#delaware-ucc .delaware-ucc-card h3{margin:0 0 12px}
+#delaware-ucc .delaware-ucc-deadline{margin-top:22px}
+#delaware-ucc .delaware-ucc-sources{margin-top:16px;font-size:14px;line-height:1.6}
+@media(max-width:900px){#services-menu .services-panel .corporate-service-order{min-height:44px!important;padding:10px 0!important}}
+@media(max-width:650px){#delaware-ucc .delaware-ucc-grid{grid-template-columns:1fr}}
+/* Requested homepage trust-line size and two red text accents. */
+#aads-home-trust.aads-brand-label:not(#v){font-size:clamp(18px,2.1vw,28px)!important;line-height:1.4!important;letter-spacing:.07em!important;white-space:normal!important}
+#aads-home-trust .aads-trust-year,.home-light .hero-support .aads-support-word{color:var(--v-red,#d21e47)!important;-webkit-text-fill-color:var(--v-red,#d21e47)!important}
+/* EIN and CTA/BOI sections follow the established corporate-service layout. */
+#employer-identification-number,#corporate-transparency-act{scroll-margin-top:110px}
+.corporate-guidance-section{border-top:1px solid #d4deee;padding-top:30px;margin-top:30px}
+.corporate-guidance-section .corporate-official-sources,.corporate-guidance-section .corporate-reviewed-date{font-size:14px;line-height:1.6;color:#48506e}
+.corporate-rule-update{margin:22px 0;padding:20px 24px;border:1px solid #d4deee;border-left:4px solid #1334a6;border-radius:10px;background:#f6f8fd}
+.corporate-rule-update h3{margin:0 0 10px;font-size:19px;line-height:1.45;color:#1334a6}
+.corporate-rule-update p{margin:0 0 10px}
+.corporate-boi-process{padding-left:24px}
+.corporate-boi-process li{margin:8px 0}
+.corporate-boi-questions{margin:20px 0}
+@media(max-width:650px){.corporate-rule-update{padding:18px}.corporate-guidance-section{padding-top:24px;margin-top:24px}}
+/* Requested audience heading and rounded navy buttons. */
+.home-light .review-audience-row > strong:not(#v){color:var(--v-royal,#1334a6)!important;-webkit-text-fill-color:var(--v-royal,#1334a6)!important}
+.home-light .review-audience-row a.review-audience-primary:not(#v){background:var(--v-navy,#1e295a)!important;border-color:var(--v-navy,#1e295a)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-radius:999px!important}
+.home-light .review-audience-row a.review-audience-primary:not(#v):hover,.home-light .review-audience-row a.review-audience-primary:not(#v):focus-visible{background:#26336e!important;border-color:#26336e!important}
+@media(max-width:900px){.home-light .review-audience-row:not(#v){position:static!important;inset:auto!important;z-index:auto!important}}
+/* Homepage headline: a further five percent reduction. */
+.home-light .hm-s1 h1:not(#v){font-size:clamp(36.1px,min(4.96375vw,9.025svh),86.64px)!important}
+@media(max-width:899px){.home-light .hm-s1 h1:not(#v){font-size:clamp(27.075px,7.7615vw,50.54px)!important}}
+/* Package choices in the top navigation; existing package sections stay in place. */
+#packages-menu{position:relative}
+#packages-menu .packages-panel{width:min(390px,calc(100vw - 36px))!important;padding:16px!important}
+#packages-menu .packages-panel a{font-size:15px!important;line-height:1.5!important}
+#real-estate-package{scroll-margin-top:110px}
+.home-light #packages #package-coverage:not(#v){font-weight:800!important}
+@media(max-width:1180px){#packages-menu .packages-panel{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:auto!important;max-width:none!important}}
+/* Even spacing within the existing homepage audience box. */
+.home-light .review-audience-row:not(#v){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important;align-items:stretch!important;width:min(1120px,calc(100% - 36px))!important;box-sizing:border-box!important}
+.home-light .review-audience-row > strong:not(#v){grid-column:1/-1!important;width:auto!important}
+.home-light .review-audience-row > a.review-audience-primary:not(#v){width:100%!important;min-height:48px!important;margin:0!important;box-sizing:border-box!important;justify-self:stretch!important;align-self:stretch!important;white-space:normal!important}
+@media(max-width:900px){.home-light .review-audience-row:not(#v){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.home-light .review-audience-row:not(#v){grid-template-columns:minmax(0,1fr)!important}}
+/* Approved fourth benefit: keep the existing card style in two even desktop rows. */
+@media(min-width:761px){#client-outcomes .review-outcome-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

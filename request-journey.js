@@ -20,9 +20,21 @@ const help={
 'title-municipal-research':'Include property address, parcel/legal description, title scope, code/permit/utility requirements, copies and closing date.'};
 const LEGACY={'ucc-lien-monitoring':'ucc-lien-monitoring'};
 const pre=new URLSearchParams(location.search).get('service')||'';if([...select.options].some(o=>o.value===pre))select.value=pre;
+// Carry Delaware into the short request without choosing an entity formation state.
+if(new URLSearchParams(location.search).get('jurisdiction')==='Delaware'&&['ucc-lien-research','ucc-filing-continuations'].includes(select.value))d.querySelector('#jurisdictions').value='Delaware';
 function guide(){const m=d.querySelector('#inquiry-municipal-items');if(m){m.hidden=!['municipal-lien-search','title-municipal-research','real-estate-package'].includes(select.value);m.disabled=m.hidden}
   d.querySelector('#service-help').textContent=help[select.value]||'Describe the records or documents your team needs, the jurisdictions and deadline. We can clarify the available options before work starts.'}
 guide();select.addEventListener('change',guide);
+// Keep the requested EIN or CTA/BOI topic in the existing corporate inquiry.
+const corporateTopic = new Map([
+ ['ein',{details:'EIN / Tax ID application assistance requested.',help:'Include the legal entity name, formation country/state, formation status and date needed. We will confirm the application requirements and expected turnaround.'}],
+ ['cta-boi',{details:'CTA / BOI reporting assistance requested. Please confirm the applicable filing scope under the current rules.',help:'Include the formation country, U.S. registration jurisdiction and date, if applicable, and the assistance needed. U.S.-formed entities are exempt from federal BOI reporting under the current rule.'}]
+]).get(new URLSearchParams(location.search).get('corporate_request'));
+if(select.value==='corporate-documents-filings' && corporateTopic){
+ const details=d.querySelector('#details');if(details&&!details.value)details.value=corporateTopic.details;
+ d.querySelector('#service-help').textContent=corporateTopic.help;
+}
+
 const started=Date.now();let key=crypto.randomUUID?crypto.randomUUID():Date.now().toString(36);
 const val=n=>String((form.elements.namedItem(n)||{}).value||'').trim();
 form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;error.textContent='';
