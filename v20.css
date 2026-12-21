@@ -663,3 +663,5 @@ nav.sv-paths>a:not(#v){padding:20px 24px!important;justify-content:center}
 
 /* back/forward never stretches as a grid or flex item (Place an Order layout) */
 .v-hist:not(#v){grid-column:1/-1;justify-self:start;align-self:start;flex:0 0 auto}
+/* 21 Dec: founder photo */
+.v-founder-img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:1px solid var(--v-line);box-shadow:0 24px 50px -36px rgba(30,41,90,.45)}

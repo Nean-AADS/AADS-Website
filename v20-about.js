@@ -10,7 +10,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- founder ---------- */
 const NAME='Khelef Mahfudh';
 const f=el('section','v-founder');f.setAttribute('aria-labelledby','v-founder-name');
-f.innerHTML=`<div class="v-founder-photo"><div class="v-founder-ph" role="img" aria-label="Photo of ${NAME} coming soon"><span aria-hidden="true">KM</span></div><p class="v-founder-ph-note" aria-hidden="true">Photo coming soon</p></div>
+f.innerHTML=`<div class="v-founder-photo"><img class="v-founder-img" src="./assets/khelef-founder.jpg" width="640" height="800" alt="${NAME}, Principal and Founder of AADS" loading="lazy" decoding="async"></div>
 <div class="v-founder-copy"><p class="v-kicker">Principal and Founder</p><h2 id="v-founder-name">${NAME}</h2>
 <p>${NAME.split(' ')[0]} founded All American Document Services in 2002 and has led the company from its first search to the nationwide service it is today. He built AADS on a simple belief: legal, lending, title and accounting teams deserve public-records work they can rely on, delivered by people who check it.</p>
 <p>Through more than two decades of changing courts, filing offices and technology, he has kept the company steady and kept that standard in place. Under his leadership AADS now handles searches in every state, and he continues to oversee the company's work and direction every day.</p>
