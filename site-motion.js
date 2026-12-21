@@ -102,7 +102,7 @@
 
   // 5c) Magnetic main calls to action (pointer devices only).
   if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-    document.querySelectorAll('.home-light .hero-actions .button,.blue-band .button,.site-header .nav-contact,.article-cta .button').forEach(b=>{
+    document.querySelectorAll('.home-light .hero-actions .button,.blue-band .button,.site-header .nav-contact,.site-header .nav-order,.article-cta .button').forEach(b=>{
       b.addEventListener('pointermove',e=>{
         const r=b.getBoundingClientRect();
         animate(b,{x:(e.clientX-r.left-r.width/2)*.18,y:(e.clientY-r.top-r.height/2)*.28},{type:'spring',stiffness:300,damping:18});

@@ -389,3 +389,6 @@ ul.sv-check .sv-ex-k{display:block;margin-bottom:2px;font-size:11px;font-weight:
 .site-header #navigation a.nav-order:not(#v):hover::before,.site-header #navigation a.nav-order:not(#v):focus-visible::before{width:24px;height:24px;background-color:var(--v-red);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12h12M13 7l5 5-5 5'/%3E%3C/svg%3E")}
 @media (prefers-reduced-motion:reduce){.site-header #navigation a.nav-order::before{transition:none}}
 .site-header #navigation a.nav-order:not(#v):hover,.site-header #navigation a.nav-order:not(#v):focus-visible{padding-left:14px!important}
+/* 22 Dec b: Place an Order uses the same button motion as Get in Touch (same transitions; magnetic pull in site-motion.js) */
+.site-header #navigation a.nav-order:not(#v){display:inline-flex!important;align-items:center!important;transition:background .25s,border-color .25s,color .25s,padding .3s var(--v-ease,ease)!important}
+.site-header #navigation a.nav-order:not(#v)::before{transition:width .3s var(--v-ease,ease),height .3s var(--v-ease,ease),background-color .25s!important}
