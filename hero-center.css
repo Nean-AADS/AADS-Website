@@ -225,3 +225,7 @@
 @media (min-width:761px) and (max-width:1100px){.hm-cta .service-shortcuts:not(#v):not(#w){padding:0 43px!important}}
 @media (max-width:760px){.home-light .hm-cta .service-shortcuts>a:not(#v):not(#w),.hm-cta .service-shortcuts>a:not(#v):not(#w){height:64px!important;min-height:64px!important}}
 @media (min-width:1101px){.home-light .hm-cta .service-shortcuts>a:not(#v):not(#w),.hm-cta .service-shortcuts>a:not(#v):not(#w){font-size:14px!important;gap:8px!important;padding:0 14px 0 18px!important}}
+/* 21 Dec: fully rounded like the site's other buttons */
+.home-light .hm-cta .service-shortcuts>a:not(#v):not(#w),.hm-cta .service-shortcuts>a:not(#v):not(#w){border-radius:999px!important;padding-left:22px!important;padding-right:18px!important}
+@media (max-width:760px){.home-light .hm-cta .service-shortcuts>a:not(#v):not(#w),.hm-cta .service-shortcuts>a:not(#v):not(#w){border-radius:22px!important;padding-left:16px!important;padding-right:12px!important}}
+@media (min-width:1101px){.home-light .hm-cta .service-shortcuts>a:not(#v):not(#w),.hm-cta .service-shortcuts>a:not(#v):not(#w){padding-left:20px!important;padding-right:18px!important;font-size:13.8px!important}}
