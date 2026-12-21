@@ -123,7 +123,7 @@
   if(services)services.addEventListener('toggle',()=>{
     if(services.open&&matchMedia('(min-width:1181px)').matches){
       const panel=services.querySelector('.services-panel');
-      if(panel)animate(panel,{opacity:[0,1]},{duration:.2,ease});
+      /* pop-in now handled by nav-menus.js */
     }
   });
 })();
