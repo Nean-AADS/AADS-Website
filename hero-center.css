@@ -185,3 +185,32 @@
   .mn.tb .mn-ui{font-size:clamp(11px,.92vw,15px)}
   .mn.tb .mn-sheets{width:auto;height:72%;max-width:62%}
 }
+/* 16 Dec: tablet without the right panel; bigger menu and document */
+.mn.tb .mn-app{grid-template-columns:30% 1fr!important}
+@media (min-width:900px){
+  .mn.tb .mn-ui{font-size:clamp(13px,1.12vw,18px)!important}
+  .mn.tb .mn-nav{padding:1.4em 1em;gap:.45em;justify-content:center}
+  .mn.tb .mn-item{padding:.85em .9em;font-size:1.08em}
+  .mn.tb .mn-sheets{height:86%!important;max-width:58%!important;width:auto!important}
+}
+/* 16 Dec: bigger trust line above the headline */
+.hm-in .hero-kicker:not(#v),#aads-home-trust.aads-brand-label:not(#v){font-size:clamp(18px,1.7vw,26px)!important;letter-spacing:.14em!important}
+.hm-in .hero-kicker::before{width:11px!important;height:11px!important}
+.hm-in .hero-kicker::after{width:40px!important;height:3px!important}
+@media (max-width:899px){.hm-in .hero-kicker:not(#v),#aads-home-trust.aads-brand-label:not(#v){font-size:13px!important;letter-spacing:.1em!important}}
+/* 16 Dec b: hero service boxes, 4 per row, equal size */
+.hm-cta .service-shortcuts:not(#v){display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:10px!important;max-width:1040px!important;width:100%!important}
+.hm-cta .service-shortcuts>a:not(#v){grid-column:span 2!important;width:auto!important;justify-content:space-between!important;height:46px!important;min-height:46px!important;font-size:14.5px!important;padding:0 14px 0 18px!important}
+.hm-cta .service-shortcuts>a:nth-child(5):not(#v){grid-column:2/span 2!important}
+@media (max-width:760px){.hm-cta .service-shortcuts:not(#v){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.home-light .hm-cta .service-shortcuts>a:not(#v):not(#w),.hm-cta .service-shortcuts>a:not(#v):not(#w){grid-column:auto!important;min-width:0!important;max-width:100%!important;white-space:normal!important;height:auto!important;min-height:46px!important;font-size:13px!important;line-height:1.25!important;padding:8px 10px 8px 13px!important;text-align:left}
+.home-light .hm-cta .service-shortcuts>a:last-child:nth-child(odd):not(#v):not(#w){grid-column:1/-1!important}}
+/* 16 Dec b: bigger service list on the left */
+#services .sc.sc-services.sc-vert .sc-row:not(#v){grid-template-columns:minmax(340px,.95fr) minmax(0,1.55fr)!important}
+.hm-home #services .sc.sc-vert .sc-tab:not(#v){min-height:88px!important;font-size:19px!important;line-height:1.3!important;padding:16px 20px!important;gap:16px!important}
+.hm-home #services .sc.sc-vert .sc-tab-n:not(#v){width:38px!important;height:38px!important;font-size:13px!important;border-radius:11px!important}
+@media (max-width:899px){#services .sc.sc-services.sc-vert .sc-row:not(#v){grid-template-columns:1fr!important}.hm-home #services .sc.sc-vert .sc-tab:not(#v){min-height:60px!important;font-size:16px!important;padding:12px 14px!important}}
+/* 16 Dec b: "See What Others Miss." above Experience */
+.hm-miss:not(#v){margin:0 auto 6px!important;color:#3D74E8!important;font-weight:800;font-size:clamp(24px,2.4vw,36px);letter-spacing:-.01em;line-height:1.15;text-align:center}
+#whyChooseUs .hm-miss+h2::before{display:none!important}
+.hm-miss::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--v-red,#D21E47);margin:0 auto 16px}

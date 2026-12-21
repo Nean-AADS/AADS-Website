@@ -17,7 +17,7 @@ const copy=hero.querySelector('.hero-copy'),h1=copy&&copy.querySelector('h1'),
 if(!h1||!para||!sup||!acts||!chips)return;
 const el=(t,c,h)=>{const e=d.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const ic=p=>`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="${p}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const ALL=['ucc-search','ucc-filing','good-standing','municipal','title','apostille','ofac','court','registered-agent'];
+const ALL=['ucc-search','ucc-filing','good-standing','corporate','municipal','title','apostille','ofac','court','registered-agent'];
 
 /* headline in two lines (same words) */
 const t1=h1.textContent.trim(),m=t1.match(/^(.+?\.)\s+(.+)$/)||t1.match(/^(\S+\s+\S+)\s+(.+)$/);
@@ -25,16 +25,17 @@ if(m){h1.textContent='';h1.append(el('span','hm-l1',m[1]),d.createTextNode(' '),
 
 /* slide 1: a calm field of records (they drift slowly, no rotation loops) */
 /* 1 Dec (Nean): more UCC and title reports, and more prominent */
-const FIELD=[[4,14,.75,-9,'ucc-search'],[15,58,.6,7,'title'],[2,70,.95,-6,'ucc-filing'],[27,6,.45,5,'title'],[72,8,.55,-8,'ucc-search'],[86,18,.95,7,'title'],[82,60,.7,-5,'ucc-search'],[93,78,.45,9,'municipal'],[64,80,.8,-4,'ucc-filing'],[44,86,.4,8,'court'],[12,90,.55,-9,'good-standing'],[52,3,.35,3,'ofac']];
+const FIELD=[[4,14,.75,-9,'ucc-search'],[15,58,.6,7,'title'],[2,70,.95,-6,'ucc-filing'],[27,6,.45,5,'title'],[72,8,.55,-8,'ucc-search'],[86,18,.95,7,'ucc-search'],[82,60,.7,-5,'ucc-search'],[93,78,.45,9,'municipal'],[64,80,.8,-4,'ucc-filing'],[44,86,.4,8,'ucc-search'],[12,90,.55,-9,'good-standing'],[52,3,.35,3,'ofac']];
 const field=el('div','hm-field');field.setAttribute('aria-hidden','true');
 FIELD.forEach(([x,y,z,r,k],i)=>{const s=el('span','hm-fd'+(z>.8?' hm-near':''),`<img src="./assets/docs3d/${k||ALL[i%ALL.length]}.svg" alt="" loading="${i<6?'eager':'lazy'}">`);
   s.style.cssText=`--x:${x}%;--y:${y}%;--z:${z};--r:${r}deg;--i:${i}`;field.append(s)});
 
 /* slide 2: the desktop monitor */
 const links=[...chips.querySelectorAll('a')];
-const DOCMAP=[['ucc-lien-research','ucc-search'],['ucc-filing','ucc-filing'],['corporate','good-standing'],['#municipal','municipal'],['title-municipal','title'],['apostille','apostille'],['ofac','ofac']];
+const DOCMAP=[['ucc-lien-research','ucc-filing'],['ucc-filing','ucc-filing'],['#good-standing','good-standing'],['corporate','corporate'],['#municipal','municipal'],['title-municipal','title'],['apostille','apostille'],['ofac','ofac']];
 const items=links.map(a=>{const h=a.getAttribute('href')||'';const k=(DOCMAP.find(([s])=>h.includes(s))||[0,'court'])[1];return {name:a.textContent.trim(),k,href:h}})
   .filter((v,i,arr)=>arr.findIndex(w=>w.k===v.k)===i);
+items.forEach(it=>{if(it.k==='ucc-filing')it.name='UCC Searches & Filings'});
 /* 1 Dec (Nean): a tablet instead of the monitor, filling the slide and tilted in perspective */
 const mon=el('div','mn tb',
  `<div class="mn-head">
@@ -45,7 +46,7 @@ const mon=el('div','mn tb',
           <div class="mn-app">
             <div class="mn-nav"></div>
             <div class="mn-view"><div class="mn-sheets"></div><div class="mn-pager"></div></div>
-            <div class="mn-side" aria-hidden="true"><span class="mn-card"><i></i><i></i><i class="s"></i></span><span class="mn-card"><i></i><i class="s"></i></span><span class="mn-card mn-ok"><i></i><i class="s"></i></span></div>
+            
           </div>
         </div>
         <span class="mn-glare" aria-hidden="true"></span>
