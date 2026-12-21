@@ -384,3 +384,8 @@ ul.sv-check li[aria-checked=true] .sv-ex-in{margin-top:10px;padding:10px 12px;bo
 ul.sv-check .sv-ex-k{display:block;margin-bottom:2px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--v-royal,#1334A6)}
 @media (prefers-reduced-motion:reduce){ul.sv-check .sv-ex{transition:none}}
 .hm-home #packages>h2:not(#v),.hm-home #packages>.section-intro:not(#v),.hm-home #packages>.small-note:not(#v){padding-left:20px!important;padding-right:20px!important;box-sizing:border-box}
+/* 22 Dec: Place an Order in the top bar turns its dot into an arrow on hover, like Get in Touch */
+.site-header #navigation a.nav-order::before{background-repeat:no-repeat;background-position:center;background-size:14px;transition:width .3s var(--v-ease,ease),height .3s var(--v-ease,ease),background-color .25s}
+.site-header #navigation a.nav-order:not(#v):hover::before,.site-header #navigation a.nav-order:not(#v):focus-visible::before{width:24px;height:24px;background-color:var(--v-red);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12h12M13 7l5 5-5 5'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){.site-header #navigation a.nav-order::before{transition:none}}
+.site-header #navigation a.nav-order:not(#v):hover,.site-header #navigation a.nav-order:not(#v):focus-visible{padding-left:14px!important}
