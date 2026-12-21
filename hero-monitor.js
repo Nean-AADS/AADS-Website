@@ -31,7 +31,7 @@ FIELD.forEach(([x,y,z,r,k],i)=>{const s=el('span','hm-fd'+(z>.8?' hm-near':''),`
   s.style.cssText=`--x:${x}%;--y:${y}%;--z:${z};--r:${r}deg;--i:${i}`;field.append(s)});
 
 /* slide 2: the desktop monitor */
-const links=[...chips.querySelectorAll('a')];
+const links=[...chips.querySelectorAll('a:not(.sc-all)')];
 const DOCMAP=[['ucc-lien-research','ucc-filing'],['ucc-filing','ucc-filing'],['#good-standing','good-standing'],['corporate','corporate'],['#municipal','municipal'],['title-municipal','title'],['apostille','apostille'],['ofac','ofac']];
 const items=links.map(a=>{const h=a.getAttribute('href')||'';const k=(DOCMAP.find(([s])=>h.includes(s))||[0,'court'])[1];return {name:a.textContent.trim(),k,href:h}})
   .filter((v,i,arr)=>arr.findIndex(w=>w.k===v.k)===i);
